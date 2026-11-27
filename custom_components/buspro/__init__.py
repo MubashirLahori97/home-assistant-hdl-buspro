@@ -57,8 +57,12 @@ SERVICE_BUSPRO_SEND_MESSAGE_SCHEMA = vol.Schema({
 
 SERVICE_BUSPRO_UNIVERSAL_SWITCH_SCHEMA = vol.Schema({
     vol.Required(SERVICE_BUSPRO_ATTR_ADDRESS): vol.Any([cv.positive_int]),
-    vol.Required(SERVICE_BUSPRO_ATTR_SWITCH_NUMBER): vol.Any(cv.positive_int),
-    vol.Required(SERVICE_BUSPRO_ATTR_STATUS): vol.Any(cv.positive_int),
+    vol.Required(SERVICE_BUSPRO_ATTR_SWITCH_NUMBER): vol.All(
+        cv.positive_int, vol.Range(min=1, max=255)
+    ),
+    vol.Required(SERVICE_BUSPRO_ATTR_STATUS): vol.All(
+        cv.positive_int, vol.Range(max=1)
+    ),
 })
 
 CONFIG_SCHEMA = vol.Schema({
